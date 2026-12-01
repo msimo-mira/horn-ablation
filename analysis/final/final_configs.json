@@ -1,0 +1,1846 @@
+{
+ "protocol_sha256": "6a3b5e94c13981394b0dd8275404e3c24024e9f9819cf9ff0b4d5e3674ad1c28",
+ "protocol": {
+  "schema": "horn-final-result-1",
+  "protocol": "bvm2027-final-1",
+  "datasets": [
+   "bloodmnist",
+   "pathmnist",
+   "organamnist"
+  ],
+  "dev_dataset": "pathmnist",
+  "dev_seed": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "train": {
+   "epochs": 40,
+   "batch_size": 512,
+   "optimizer": "AdamW",
+   "weight_decay": 0.0001,
+   "schedule": "linear warmup (5 % der Schritte) + cosine auf 0, je Optimierer-Schritt",
+   "warmup_frac": 0.05,
+   "grad_clip": 1.0,
+   "amp": true,
+   "amp_dtype": "bfloat16",
+   "eval_dtype": "float32",
+   "eval_batch_size": 1024,
+   "augment": "none",
+   "loss": "cross_entropy"
+  },
+  "checkpoint_rule": {
+   "metric": "val_macro_auroc",
+   "mode": "max",
+   "tie_break": "fruehere Epoche (strikt groesser ersetzt)"
+  },
+  "early_aulc_epochs": 20,
+  "lr_selection": {
+   "dataset": "pathmnist",
+   "seed": 0,
+   "metric": "Validierungs-Macro-AUROC am besten Checkpoint (CHECKPOINT_RULE)",
+   "tie_break": [
+    "hoehere Validierungs-Accuracy an diesem Checkpoint",
+    "kleinere LR"
+   ],
+   "test_set": "wird in der Suche weder geladen noch ausgewertet",
+   "edge_rule": "liegt die gewaehlte LR am Gitterrand, wird das vermerkt (at_grid_edge), aber nicht nachgesucht"
+  },
+  "models": {
+   "ms_dho": {
+    "arch": "multistage",
+    "model": {
+     "width": 12,
+     "stages": 3,
+     "stage_steps": [
+      8,
+      0,
+      0
+     ],
+     "coupling": "separable",
+     "alloc_unused_stages": false,
+     "cell": "dho"
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "ms_inertia": {
+    "arch": "multistage",
+    "model": {
+     "width": 12,
+     "stages": 3,
+     "stage_steps": [
+      8,
+      0,
+      0
+     ],
+     "coupling": "separable",
+     "alloc_unused_stages": false,
+     "cell": "inertia"
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "ms_leaky": {
+    "arch": "multistage",
+    "model": {
+     "width": 12,
+     "stages": 3,
+     "stage_steps": [
+      8,
+      0,
+      0
+     ],
+     "coupling": "separable",
+     "alloc_unused_stages": false,
+     "cell": "leaky"
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "ms_residual": {
+    "arch": "multistage",
+    "model": {
+     "width": 12,
+     "stages": 3,
+     "stage_steps": [
+      8,
+      0,
+      0
+     ],
+     "coupling": "separable",
+     "alloc_unused_stages": false,
+     "cell": "residual"
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "tinycnn12": {
+    "arch": "tinycnn",
+    "model": {
+     "width": 12,
+     "stages": 3,
+     "blocks_per_stage": 1
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "tinycnn14": {
+    "arch": "tinycnn",
+    "model": {
+     "width": 14,
+     "stages": 3,
+     "blocks_per_stage": 1
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "resnet20w4": {
+    "arch": "resnet",
+    "model": {
+     "depth": 20,
+     "width": 4
+    },
+    "lr_grid": [
+     0.003,
+     0.01,
+     0.03,
+     0.1,
+     0.3
+    ]
+   },
+   "resnet18": {
+    "arch": "resnet",
+    "model": {
+     "depth": 18,
+     "width": 64
+    },
+    "lr_grid": [
+     0.0003,
+     0.001,
+     0.003,
+     0.01
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "model_key": "ms_dho",
+   "label": "MultiStage DHO",
+   "role": "primaeres HORN",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "dho"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 14156,
+   "params_grad_active": 14156,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 384,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851008
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 384,
+    "total": 2851008
+   },
+   "profiled_supported_flops": 5702016,
+   "elementwise_op_outputs": 1094028,
+   "elementwise_top_ops": {
+    "mul": 526944,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "sub": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7(\u03b1\u00b7tanh(u + g\u00b7K(y)) \u2212 \u03c9\u00b2\u00b7x);  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "ms_inertia",
+   "label": "MultiStage Inertia",
+   "role": "Kontrolle: 2. Ordnung ohne Rueckstellkraft",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "inertia"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 14156,
+   "params_grad_active": 14144,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 384,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851008
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 384,
+    "total": 2851008
+   },
+   "profiled_supported_flops": 5702016,
+   "elementwise_op_outputs": 868320,
+   "elementwise_top_ops": {
+    "mul": 376500,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24,
+    "sqrt": 12
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(y));  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "ms_leaky",
+   "label": "MultiStage Leaky",
+   "role": "Kontrolle: 1. Ordnung mit Leck",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "leaky"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 14156,
+   "params_grad_active": 14144,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 384,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851008
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 384,
+    "total": 2851008
+   },
+   "profiled_supported_flops": 5702016,
+   "elementwise_op_outputs": 717972,
+   "elementwise_top_ops": {
+    "mul": 301320,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "rsub": 96,
+    "mean": 48,
+    "softplus": 24,
+    "clamp": 24
+   },
+   "state_update": "x <- (1 \u2212 2\u03b3h)\u00b7x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "ms_residual",
+   "label": "MultiStage Residual",
+   "role": "Kontrolle: 1. Ordnung ohne Leck",
+   "priority": "A",
+   "wave": 2,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "residual"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 14156,
+   "params_grad_active": 14132,
+   "params_grad_dead": 24,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw",
+    "cells.0.intr.gamma_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 384,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851008
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 384,
+    "total": 2851008
+   },
+   "profiled_supported_flops": 5702016,
+   "elementwise_op_outputs": 642492,
+   "elementwise_top_ops": {
+    "mul": 225948,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 12,
+    "sqrt": 12
+   },
+   "state_update": "x <- x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "tinycnn12",
+   "label": "TinyCNN-12",
+   "role": "CNN, ungefaehr parametergleich",
+   "priority": "A",
+   "wave": 1,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 13844,
+   "params_grad_active": 13844,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1270080,
+    "linear": 384,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1270464
+   },
+   "model_reported_macs": {
+    "conv": 1270080,
+    "fc": 384,
+    "total": 1270464
+   },
+   "profiled_supported_flops": 2540928,
+   "elementwise_op_outputs": 40040,
+   "elementwise_top_ops": {
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "_softmax": 8
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "tinycnn14",
+   "label": "TinyCNN-14",
+   "role": "CNN, oberer Stuetzpunkt",
+   "priority": "A",
+   "wave": 2,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 14,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 18670,
+   "params_grad_active": 18670,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1679328,
+    "linear": 448,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1679776
+   },
+   "model_reported_macs": {
+    "conv": 1679328,
+    "fc": 448,
+    "total": 1679776
+   },
+   "profiled_supported_flops": 3359552,
+   "elementwise_op_outputs": 46712,
+   "elementwise_top_ops": {
+    "native_batch_norm": 19208,
+    "relu_": 19208,
+    "max_pool2d_with_indices": 8232,
+    "mean": 56,
+    "_softmax": 8
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "resnet20w4",
+   "label": "ResNet-20 (w=4)",
+   "role": "kompakte Residual-Baseline",
+   "priority": "A",
+   "wave": 3,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 20,
+    "width": 4
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 17500,
+   "params_grad_active": 17500,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2016448,
+    "linear": 128,
+    "conv_calls": 21,
+    "linear_calls": 1,
+    "total": 2016576
+   },
+   "model_reported_macs": {
+    "conv": 2116800,
+    "fc": 128,
+    "total": 2116928
+   },
+   "profiled_supported_flops": 4033152,
+   "elementwise_op_outputs": 90968,
+   "elementwise_top_ops": {
+    "native_batch_norm": 38416,
+    "relu_": 36064,
+    "add": 16464,
+    "mean": 16,
+    "_softmax": 8
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "resnet18",
+   "label": "ResNet-18",
+   "role": "grosse Kontextreferenz, NICHT parametergleich",
+   "priority": "B",
+   "wave": 4,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 18,
+    "width": 64
+   },
+   "lr_grid": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+   ],
+   "dataset": "bloodmnist",
+   "params_allocated": 11172936,
+   "params_grad_active": 11172936,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 456698880,
+    "linear": 4096,
+    "conv_calls": 20,
+    "linear_calls": 1,
+    "total": 456702976
+   },
+   "model_reported_macs": {
+    "conv": 433105920,
+    "fc": 4096,
+    "total": 433110016
+   },
+   "profiled_supported_flops": 913405952,
+   "elementwise_op_outputs": 1106696,
+   "elementwise_top_ops": {
+    "native_batch_norm": 480000,
+    "relu_": 434176,
+    "add": 192000,
+    "mean": 512,
+    "_softmax": 8
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "6d894d9532a8143c3c192804926a8848",
+    "val": "ab42af2566a4f51c35182aeee093209d",
+    "test": "89e90b46ffc9a65b0d0177b9f93e6668"
+   }
+  },
+  {
+   "model_key": "ms_dho",
+   "label": "MultiStage DHO",
+   "role": "primaeres HORN",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "dho"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 14205,
+   "params_grad_active": 14205,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 432,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851056
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 432,
+    "total": 2851056
+   },
+   "profiled_supported_flops": 5702112,
+   "elementwise_op_outputs": 1094029,
+   "elementwise_top_ops": {
+    "mul": 526944,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "sub": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7(\u03b1\u00b7tanh(u + g\u00b7K(y)) \u2212 \u03c9\u00b2\u00b7x);  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "ms_inertia",
+   "label": "MultiStage Inertia",
+   "role": "Kontrolle: 2. Ordnung ohne Rueckstellkraft",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "inertia"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 14205,
+   "params_grad_active": 14193,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 432,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851056
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 432,
+    "total": 2851056
+   },
+   "profiled_supported_flops": 5702112,
+   "elementwise_op_outputs": 868321,
+   "elementwise_top_ops": {
+    "mul": 376500,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24,
+    "sqrt": 12
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(y));  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "ms_leaky",
+   "label": "MultiStage Leaky",
+   "role": "Kontrolle: 1. Ordnung mit Leck",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "leaky"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 14205,
+   "params_grad_active": 14193,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 432,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851056
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 432,
+    "total": 2851056
+   },
+   "profiled_supported_flops": 5702112,
+   "elementwise_op_outputs": 717973,
+   "elementwise_top_ops": {
+    "mul": 301320,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "rsub": 96,
+    "mean": 48,
+    "softplus": 24,
+    "clamp": 24
+   },
+   "state_update": "x <- (1 \u2212 2\u03b3h)\u00b7x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "ms_residual",
+   "label": "MultiStage Residual",
+   "role": "Kontrolle: 1. Ordnung ohne Leck",
+   "priority": "A",
+   "wave": 2,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "residual"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 14205,
+   "params_grad_active": 14181,
+   "params_grad_dead": 24,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw",
+    "cells.0.intr.gamma_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2850624,
+    "linear": 432,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2851056
+   },
+   "model_reported_macs": {
+    "stem": 1270080,
+    "blocks": 1580544,
+    "fc": 432,
+    "total": 2851056
+   },
+   "profiled_supported_flops": 5702112,
+   "elementwise_op_outputs": 642493,
+   "elementwise_top_ops": {
+    "mul": 225948,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 12,
+    "sqrt": 12
+   },
+   "state_update": "x <- x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "tinycnn12",
+   "label": "TinyCNN-12",
+   "role": "CNN, ungefaehr parametergleich",
+   "priority": "A",
+   "wave": 1,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 13893,
+   "params_grad_active": 13893,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1270080,
+    "linear": 432,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1270512
+   },
+   "model_reported_macs": {
+    "conv": 1270080,
+    "fc": 432,
+    "total": 1270512
+   },
+   "profiled_supported_flops": 2541024,
+   "elementwise_op_outputs": 40041,
+   "elementwise_top_ops": {
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "_softmax": 9
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "tinycnn14",
+   "label": "TinyCNN-14",
+   "role": "CNN, oberer Stuetzpunkt",
+   "priority": "A",
+   "wave": 2,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 14,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 18727,
+   "params_grad_active": 18727,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1679328,
+    "linear": 504,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1679832
+   },
+   "model_reported_macs": {
+    "conv": 1679328,
+    "fc": 504,
+    "total": 1679832
+   },
+   "profiled_supported_flops": 3359664,
+   "elementwise_op_outputs": 46713,
+   "elementwise_top_ops": {
+    "native_batch_norm": 19208,
+    "relu_": 19208,
+    "max_pool2d_with_indices": 8232,
+    "mean": 56,
+    "_softmax": 9
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "resnet20w4",
+   "label": "ResNet-20 (w=4)",
+   "role": "kompakte Residual-Baseline",
+   "priority": "A",
+   "wave": 3,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 20,
+    "width": 4
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 17517,
+   "params_grad_active": 17517,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2016448,
+    "linear": 144,
+    "conv_calls": 21,
+    "linear_calls": 1,
+    "total": 2016592
+   },
+   "model_reported_macs": {
+    "conv": 2116800,
+    "fc": 144,
+    "total": 2116944
+   },
+   "profiled_supported_flops": 4033184,
+   "elementwise_op_outputs": 90969,
+   "elementwise_top_ops": {
+    "native_batch_norm": 38416,
+    "relu_": 36064,
+    "add": 16464,
+    "mean": 16,
+    "_softmax": 9
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "resnet18",
+   "label": "ResNet-18",
+   "role": "grosse Kontextreferenz, NICHT parametergleich",
+   "priority": "B",
+   "wave": 4,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 18,
+    "width": 64
+   },
+   "lr_grid": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+   ],
+   "dataset": "pathmnist",
+   "params_allocated": 11173449,
+   "params_grad_active": 11173449,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 456698880,
+    "linear": 4608,
+    "conv_calls": 20,
+    "linear_calls": 1,
+    "total": 456703488
+   },
+   "model_reported_macs": {
+    "conv": 433105920,
+    "fc": 4608,
+    "total": 433110528
+   },
+   "profiled_supported_flops": 913406976,
+   "elementwise_op_outputs": 1106697,
+   "elementwise_top_ops": {
+    "native_batch_norm": 480000,
+    "relu_": 434176,
+    "add": 192000,
+    "mean": 512,
+    "_softmax": 9
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "7ec16e3cd60276e9b9a3dcdfd5ed1249",
+    "val": "16663396941fead1fdef3e0e99d90b26",
+    "test": "e9d3086fa038b18252390110cd45f1b2"
+   }
+  },
+  {
+   "model_key": "ms_dho",
+   "label": "MultiStage DHO",
+   "role": "primaeres HORN",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "dho"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 14087,
+   "params_grad_active": 14087,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2681280,
+    "linear": 528,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2681808
+   },
+   "model_reported_macs": {
+    "stem": 1100736,
+    "blocks": 1580544,
+    "fc": 528,
+    "total": 2681808
+   },
+   "profiled_supported_flops": 5363616,
+   "elementwise_op_outputs": 1094031,
+   "elementwise_top_ops": {
+    "mul": 526944,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "sub": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7(\u03b1\u00b7tanh(u + g\u00b7K(y)) \u2212 \u03c9\u00b2\u00b7x);  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "ms_inertia",
+   "label": "MultiStage Inertia",
+   "role": "Kontrolle: 2. Ordnung ohne Rueckstellkraft",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "inertia"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 14087,
+   "params_grad_active": 14075,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 18816,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 2,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 18816
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2681280,
+    "linear": 528,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2681808
+   },
+   "model_reported_macs": {
+    "stem": 1100736,
+    "blocks": 1580544,
+    "fc": 528,
+    "total": 2681808
+   },
+   "profiled_supported_flops": 5363616,
+   "elementwise_op_outputs": 868323,
+   "elementwise_top_ops": {
+    "mul": 376500,
+    "add": 225828,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 24,
+    "sqrt": 12
+   },
+   "state_update": "y <- e^(-2\u03b3h)\u00b7y + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(y));  x <- x + h\u00b7y",
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "ms_leaky",
+   "label": "MultiStage Leaky",
+   "role": "Kontrolle: 1. Ordnung mit Leck",
+   "priority": "A",
+   "wave": 1,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "leaky"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 14087,
+   "params_grad_active": 14075,
+   "params_grad_dead": 12,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2681280,
+    "linear": 528,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2681808
+   },
+   "model_reported_macs": {
+    "stem": 1100736,
+    "blocks": 1580544,
+    "fc": 528,
+    "total": 2681808
+   },
+   "profiled_supported_flops": 5363616,
+   "elementwise_op_outputs": 717975,
+   "elementwise_top_ops": {
+    "mul": 301320,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "rsub": 96,
+    "mean": 48,
+    "softplus": 24,
+    "clamp": 24
+   },
+   "state_update": "x <- (1 \u2212 2\u03b3h)\u00b7x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "ms_residual",
+   "label": "MultiStage Residual",
+   "role": "Kontrolle: 1. Ordnung ohne Leck",
+   "priority": "A",
+   "wave": 2,
+   "arch": "multistage",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "stage_steps": [
+     8,
+     0,
+     0
+    ],
+    "coupling": "separable",
+    "alloc_unused_stages": false,
+    "cell": "residual"
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 14087,
+   "params_grad_active": 14063,
+   "params_grad_dead": 24,
+   "grad_dead_tensors": [
+    "cells.0.intr.omega_raw",
+    "cells.0.intr.gamma_raw"
+   ],
+   "state": {
+    "state_elements_per_sample": 9408,
+    "stages": [
+     {
+      "stage": 0,
+      "n_state": 1,
+      "channels": 12,
+      "resolution": 28,
+      "steps": 8,
+      "elements": 9408
+     }
+    ]
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 2681280,
+    "linear": 528,
+    "conv_calls": 19,
+    "linear_calls": 1,
+    "total": 2681808
+   },
+   "model_reported_macs": {
+    "stem": 1100736,
+    "blocks": 1580544,
+    "fc": 528,
+    "total": 2681808
+   },
+   "profiled_supported_flops": 5363616,
+   "elementwise_op_outputs": 642495,
+   "elementwise_top_ops": {
+    "mul": 225948,
+    "add": 150564,
+    "native_group_norm": 75328,
+    "silu": 75264,
+    "tanh": 75264,
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "softplus": 24,
+    "exp": 12,
+    "sqrt": 12
+   },
+   "state_update": "x <- x + h\u00b7\u03b1\u00b7tanh(u + g\u00b7K(x))",
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "tinycnn12",
+   "label": "TinyCNN-12",
+   "role": "CNN, ungefaehr parametergleich",
+   "priority": "A",
+   "wave": 1,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 12,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 13775,
+   "params_grad_active": 13775,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1100736,
+    "linear": 528,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1101264
+   },
+   "model_reported_macs": {
+    "conv": 1100736,
+    "fc": 528,
+    "total": 1101264
+   },
+   "profiled_supported_flops": 2202528,
+   "elementwise_op_outputs": 40043,
+   "elementwise_top_ops": {
+    "native_batch_norm": 16464,
+    "relu_": 16464,
+    "max_pool2d_with_indices": 7056,
+    "mean": 48,
+    "_softmax": 11
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "tinycnn14",
+   "label": "TinyCNN-14",
+   "role": "CNN, oberer Stuetzpunkt",
+   "priority": "A",
+   "wave": 2,
+   "arch": "tinycnn",
+   "model_kwargs": {
+    "width": 14,
+    "stages": 3,
+    "blocks_per_stage": 1
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 18589,
+   "params_grad_active": 18589,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1481760,
+    "linear": 616,
+    "conv_calls": 3,
+    "linear_calls": 1,
+    "total": 1482376
+   },
+   "model_reported_macs": {
+    "conv": 1481760,
+    "fc": 616,
+    "total": 1482376
+   },
+   "profiled_supported_flops": 2964752,
+   "elementwise_op_outputs": 46715,
+   "elementwise_top_ops": {
+    "native_batch_norm": 19208,
+    "relu_": 19208,
+    "max_pool2d_with_indices": 8232,
+    "mean": 56,
+    "_softmax": 11
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "resnet20w4",
+   "label": "ResNet-20 (w=4)",
+   "role": "kompakte Residual-Baseline",
+   "priority": "A",
+   "wave": 3,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 20,
+    "width": 4
+   },
+   "lr_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 17479,
+   "params_grad_active": 17479,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 1960000,
+    "linear": 176,
+    "conv_calls": 21,
+    "linear_calls": 1,
+    "total": 1960176
+   },
+   "model_reported_macs": {
+    "conv": 2060352,
+    "fc": 176,
+    "total": 2060528
+   },
+   "profiled_supported_flops": 3920352,
+   "elementwise_op_outputs": 90971,
+   "elementwise_top_ops": {
+    "native_batch_norm": 38416,
+    "relu_": 36064,
+    "add": 16464,
+    "mean": 16,
+    "_softmax": 11
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  },
+  {
+   "model_key": "resnet18",
+   "label": "ResNet-18",
+   "role": "grosse Kontextreferenz, NICHT parametergleich",
+   "priority": "B",
+   "wave": 4,
+   "arch": "resnet",
+   "model_kwargs": {
+    "depth": 18,
+    "width": 64
+   },
+   "lr_grid": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+   ],
+   "dataset": "organamnist",
+   "params_allocated": 11173323,
+   "params_grad_active": 11173323,
+   "params_grad_dead": 0,
+   "grad_dead_tensors": [],
+   "state": {
+    "state_elements_per_sample": 0,
+    "detail": "kein rekurrenter Zustand"
+   },
+   "analytic_conv_linear_macs": {
+    "conv": 455795712,
+    "linear": 5632,
+    "conv_calls": 20,
+    "linear_calls": 1,
+    "total": 455801344
+   },
+   "model_reported_macs": {
+    "conv": 432202752,
+    "fc": 5632,
+    "total": 432208384
+   },
+   "profiled_supported_flops": 911602688,
+   "elementwise_op_outputs": 1106699,
+   "elementwise_top_ops": {
+    "native_batch_norm": 480000,
+    "relu_": 434176,
+    "add": 192000,
+    "mean": 512,
+    "_softmax": 11
+   },
+   "state_update": null,
+   "split_md5": {
+    "train": "9d9d9c83d25c6fdb4bc9a8eb35448d14",
+    "val": "716466855d197925bfa188205363b2de",
+    "test": "bd13a1ecb61a29538fd5a3dd076d2cdc"
+   }
+  }
+ ]
+}
