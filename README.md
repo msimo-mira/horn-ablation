@@ -34,9 +34,10 @@ taken on trust.
 | `analysis/` | The experiment layer: deliberately without Lightning or Hydra, so that seeds are controlled exactly and every run is one self-contained JSON file. `final_protocol.py` is the frozen protocol of the confirmatory round; `final_train.py` and `train.py` are the training code; `final_report*.py`, `final_figures*.py`, `seq_report_final.py`, `power_report.py` produce the tables and figures. |
 | `configs/seq/`, `configs/power/` | Generated job lists (one run per line) for the EEG/ECG follow-up and the exploratory energy readout. |
 | `results/` | Every result file the paper's numbers are computed from: 640 final MedMNIST runs, the learning-rate search, the frozen learning rates, the benchmark, the post-hoc frequencies, the synthetic control, 90 EEG/ECG runs and 80 power-readout runs. |
-| `figures/final/` | The paper figures and the CSV files they were drawn from. |
+| `figures/final/` | Analysis figures of the confirmatory round, each with the CSV it was drawn from. These are working views, **not** the two figures printed in the paper: the manuscript shows one schematic and one data figure, the latter drawn from `figE1_leiter_architekturen_daten.csv`. `paper_numbers.py` reads `figE3_zustand_daten.csv`. |
 | `paper/bvm2027/tools/paper_numbers.py` | The single script that turns the result files into `paper/bvm2027/ZAHLEN.md`. |
 | `paper/bvm2027/ZAHLEN.md` | The number sheet. Every figure quoted in the manuscript comes from here — nothing in the paper is typed in by hand. (German, like the frozen protocol documents.) |
+| `paper/bvm2027/figsrc/fig_ladder.py` | Draws the manuscript's data figure from `figures/final/figE1_leiter_architekturen_daten.csv`. The rendered figure itself is not redistributed here. |
 | `FINAL_PROTOKOLL*.md`, `FINAL_KONFIGURATION*.md`, `SEQ_PROTOKOLL.md`, `POWER_PROTOKOLL.md`, `JOBPLAN.md` | The human-readable protocols, frozen before the respective runs. German; `analysis/final_protocol.py` and `analysis/seq_protocol.py` are the machine-readable versions that every run hashes. |
 | `scripts/` | SLURM launchers. Site-specific by nature — see "Running on a cluster" below. |
 
