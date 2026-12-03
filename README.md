@@ -218,14 +218,6 @@ Each dataset keeps its own licence and terms of use; please consult the original
   The `power-1` energy readout is explicitly exploratory and labelled as such everywhere.
 * **Intervals.** All intervals are descriptive, uncorrected for multiplicity, and quantify
   optimisation variability on a fixed test set — not uncertainty over patients or samples.
-* **Implementation.** The oscillator models are implemented from the equations in
-  Effenberger et al. (2025), *The functional role of oscillatory dynamics in neocortical
-  circuits: a computational perspective*, PNAS 122(4):e2412830122,
-  [doi:10.1073/pnas.2412830122](https://doi.org/10.1073/pnas.2412830122). The formulation
-  differs deliberately: there, damping and the restoring force sit *inside* the `tanh`.
-  `horn_v2.py` separates the patch encoding, the spatial coupling, the cell and the readout so
-  that the ablation is a one-argument change, and parameterises the oscillator so that the
-  discrete system is provably stable.
 * **Upstream.** The repository layout (`src/`, `configs/`) descends from
   [lightning-hydra-template](https://github.com/ashleve/lightning-hydra-template) (MIT).
   The experiment layer in `analysis/` deliberately does not use Lightning or Hydra.
